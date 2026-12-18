@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#f8fafc] text-slate-900 font-sans selection:bg-amber-200 selection:text-slate-950;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessibility Widget: Large Font Mode */
+html.a11y-large-text {
+  font-size: 115%;
+}
+
+/* Accessibility Widget: High Contrast Mode */
+html.a11y-high-contrast body {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+html.a11y-high-contrast section,
+html.a11y-high-contrast header,
+html.a11y-high-contrast footer,
+html.a11y-high-contrast main {
+  filter: contrast(1.18);
+}
+
+html.a11y-high-contrast a,
+html.a11y-high-contrast button {
+  text-underline-offset: 3px;
+}
+
+html.a11y-high-contrast .a11y-border {
+  border-color: #0f172a !important;
+  border-width: 2px !important;
+}
+
+/* Subtle section anchor offset for sticky navbar */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
