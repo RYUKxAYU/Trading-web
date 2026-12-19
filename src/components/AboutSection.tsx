@@ -5,7 +5,7 @@ const PILLAR_ICONS = [Headset, Bell, ShieldAlert];
 
 export function AboutSection() {
   return (
-    <section id="about" className="bg-[#f8fafc] py-16 sm:py-20">
+    <section id="about" className="border-t border-slate-200 bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left: Overview & Research Workflow */}
@@ -25,7 +25,7 @@ export function AboutSection() {
               {siteConfig.about.workflowSteps.map((item) => (
                 <div
                   key={item.step}
-                  className="a11y-border flex gap-4 rounded-xl border border-slate-200/90 bg-white p-5 shadow-card"
+                  className="a11y-border flex gap-4 rounded-xl border border-slate-200/90 bg-[#f8fafc] p-5 shadow-card"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0f172a] font-display text-sm font-bold tabular-nums text-amber-400">
                     {item.step}

@@ -4,15 +4,15 @@ import { siteConfig } from '@/data/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy & Refund / Cancellation Policy',
-  description: `Data privacy practices and subscription cancellation / refund policy for ${siteConfig.brand.name}.`,
+  description: `Privacy Policy aligned with official SEBI website policy standards, plus subscription cancellation and refund terms for ${siteConfig.brand.name}.`,
 };
 
 export default function PrivacyRefundPage() {
   return (
     <LegalPageShell
       title="Privacy Policy & Refund / Cancellation Policy"
-      subtitle="How we collect, protect, and use enquiry information, along with our clear fee, cancellation, and refund terms."
-      lastUpdated="Demo Placeholder — Update Before Launch"
+      subtitle="Data privacy practices modeled on official SEBI Website Policy standards, along with clear subscription fee, cancellation, and refund terms."
+      lastUpdated="Aligned with Official SEBI Website Policy"
       activePath="/privacy-refund/"
     >
       <section>
@@ -20,32 +20,42 @@ export default function PrivacyRefundPage() {
           Part A — Privacy Policy
         </h2>
         <p className="mt-2">
-          {siteConfig.brand.name} respects the privacy of website visitors and research
-          subscribers. When you submit an enquiry form on this website, we collect only the
-          contact details you voluntarily provide (such as full name, email address, Indian
-          mobile number, and preferred MCX research segment).
+          If the {siteConfig.brand.name} Website requests you to provide personal
+          information (such as your full name, email address, Indian mobile number, or
+          preferred MCX research segment on our enquiry forms), you will be informed of the
+          particular purposes for which the information is gathered and adequate security
+          measures will be taken to protect your personal information.
         </p>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
+
+        <ul className="mt-4 list-disc space-y-3 pl-5">
           <li>
-            <strong>Purpose of Collection:</strong> Your contact information is used solely
-            to respond to your research enquiry, share requested sample briefs, complete
-            regulatory KYC onboarding, and deliver subscribed research alerts.
+            <strong>No Sale or Third-Party Sharing:</strong> We do not sell or share any
+            personally identifiable information volunteered on this Website to any third
+            party (public or private).
           </li>
           <li>
-            <strong>No Sale of Personal Data:</strong> We never sell, rent, or trade client
-            mobile numbers or email addresses to third-party telemarketers or brokerage
-            affiliates.
+            <strong>Protection of Personal Data:</strong> Any information provided to this
+            Website will be protected from loss, misuse, unauthorized access or disclosure,
+            alteration, or destruction.
           </li>
           <li>
-            <strong>DND / Communication Consent:</strong> By submitting your phone number on
-            our enquiry forms, you authorize our research desk to contact you via phone,
-            SMS, email, or WhatsApp regarding your requested package, even if your number is
-            registered on the National Do Not Call (DND) registry.
+            <strong>Site Visit &amp; Technical Information:</strong> We may gather certain
+            non-personal technical information about the User, such as Internet Protocol
+            (IP) addresses, domain name, browser type, operating system, the date and time
+            of the visit, and the pages visited. We make no attempt to link these addresses
+            with the identity of individuals visiting our site unless an attempt to damage
+            the site has been detected.
           </li>
           <li>
-            <strong>Data Security &amp; Retention:</strong> Subscriber records and KYC
-            documents are maintained securely in accordance with statutory record-retention
-            mandates. To request data updates or removal, contact{' '}
+            <strong>Enquiry &amp; Communication Consent:</strong> Information submitted
+            through enquiry forms is used solely to respond to your research request,
+            complete mandatory regulatory KYC onboarding, and deliver subscribed research
+            communications. By submitting your mobile number, you authorize our research
+            desk to contact you via call, SMS, email, or WhatsApp regarding your enquiry.
+          </li>
+          <li>
+            <strong>Data Access &amp; Deletion Requests:</strong> To update or request
+            removal of your voluntarily submitted contact details, write to{' '}
             <a
               href={`mailto:${siteConfig.contact.email}`}
               className="font-semibold text-amber-700 underline hover:text-amber-800"
@@ -55,25 +65,37 @@ export default function PrivacyRefundPage() {
             .
           </li>
         </ul>
+
+        <p className="mt-4 text-xs text-slate-500">
+          Privacy framework reference:{' '}
+          <a
+            href="https://www.sebi.gov.in/website-policy.html#privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-amber-700 underline hover:text-amber-800"
+          >
+            Official SEBI Website Privacy Policy (sebi.gov.in/website-policy.html)
+          </a>
+        </p>
       </section>
 
       <section className="border-t border-slate-200 pt-8">
         <h2 className="font-display text-lg font-bold text-slate-900">
-          Part B — No-Refund &amp; Cancellation Policy (Placeholder)
+          Part B — No-Refund &amp; Cancellation Policy
         </h2>
         <p className="mt-2">
           We encourage every prospective subscriber to evaluate our research methodology,
-          sample alert format, risk disclosures, and Terms &amp; Conditions carefully prior
-          to paying any subscription fee.
+          risk disclosures, and Terms &amp; Conditions carefully prior to paying any
+          subscription fee.
         </p>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
+        <ul className="mt-3 list-disc space-y-2.5 pl-5">
           <li>
             <strong>Non-Refundable Research Fees (Standard Policy):</strong> Because
             research insights and real-time market alerts are intangible informational
             services delivered immediately upon activation, subscription fees paid are
             generally non-refundable and non-transferable once services commence, except as
-            explicitly mandated under applicable SEBI regulations (e.g., pro-rata refund of
-            unexpired advance fees in the event of regulatory suspension or premature
+            explicitly mandated under applicable SEBI regulations (such as pro-rata refund
+            of unexpired advance fees in the event of regulatory suspension or premature
             termination by the Research Analyst).
           </li>
           <li>

@@ -23,11 +23,11 @@ export function PackagesSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2">
           {siteConfig.packages.map((pkg) => (
             <article
               key={pkg.id}
-              className={`a11y-border group flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated ${
+              className={`a11y-border group flex flex-col justify-between rounded-2xl border bg-white p-6 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-elevated sm:p-7 ${
                 pkg.featured
                   ? 'border-amber-300 ring-1 ring-amber-200/70'
                   : 'border-slate-200/90'
@@ -43,12 +43,29 @@ export function PackagesSection() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-bold text-slate-900">
+                <h3 className="mt-4 font-display text-xl font-bold text-slate-900">
                   {pkg.name}
                 </h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {pkg.subtitle}
                 </p>
+
+                {/* Subscription Pricing Tiers */}
+                <div className="mt-5 grid grid-cols-3 gap-2.5 rounded-xl border border-slate-200/90 bg-slate-50/80 p-3">
+                  {pkg.pricing.map((tier) => (
+                    <div
+                      key={tier.duration}
+                      className="rounded-lg bg-white px-2.5 py-2.5 text-center shadow-sm ring-1 ring-slate-200/70"
+                    >
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                        {tier.duration}
+                      </p>
+                      <p className="mt-1 font-display text-sm font-bold tabular-nums text-slate-900 sm:text-base">
+                        {tier.price}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
                 <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
                   {pkg.deliverables.map((item, idx) => (

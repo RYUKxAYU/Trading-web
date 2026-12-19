@@ -1,10 +1,16 @@
+export interface PackageTier {
+  duration: string;
+  price: string;
+}
+
 export interface ServicePackage {
   id: string;
   name: string;
-  segment: 'Bullion' | 'Energy' | 'Base Metals' | 'Multi-Commodity' | 'HNI Positional';
+  segment: 'Bullion' | 'Energy' | 'Base Metals' | 'Multi-Commodity';
   frequency: string;
   subtitle: string;
   featured?: boolean;
+  pricing: PackageTier[];
   deliverables: string[];
   idealFor: string;
 }
@@ -61,14 +67,14 @@ export const siteConfig = {
   },
 
   contact: {
-    phoneDisplay: '+91 98765 43210',
-    phoneHref: 'tel:+919876543210',
-    whatsappDisplay: '+91 98765 43210',
-    whatsappNumber: '919876543210',
+    phoneDisplay: '+91 76684 53658',
+    phoneHref: 'tel:+917668453658',
+    whatsappDisplay: '+91 76684 53658',
+    whatsappNumber: '917668453658',
     whatsappPrefill:
       'Hello ApexBullion Research team, I would like to enquire about your MCX Commodity Research Packages and request a sample research brief.',
-    email: 'support@apexbullion-demo.in',
-    complianceEmail: 'compliance@apexbullion-demo.in',
+    email: 'MCXCALLTIP@gmail.com',
+    complianceEmail: 'MCXCALLTIP@gmail.com',
     hours: 'Mon–Fri: 9:00 AM – 11:30 PM IST (MCX Market Hours)',
     shortHours: 'Mon–Fri: 9:00 AM – 11:30 PM IST',
   },
@@ -94,7 +100,6 @@ export const siteConfig = {
 
   navigation: [
     { label: 'Packages', href: '/#packages' },
-    { label: 'Sample Calls', href: '/#sample-calls' },
     { label: 'Methodology', href: '/#about' },
     { label: 'Compliance', href: '/#compliance' },
   ],
@@ -109,7 +114,7 @@ export const siteConfig = {
   hero: {
     headline: 'Structured MCX Commodity Research for Disciplined Indian Traders',
     subheadline:
-      'Actionable intraday and positional insights across Gold, Silver, Crude Oil, Natural Gas, and Base Metals—backed by global COMEX/LME correlation and clearly defined stop-loss levels.',
+      'Actionable intraday and positional insights across Gold, Silver, Crude Oil, Natural Gas, and Base Metals—backed by global COMEX correlation and clearly defined stop-loss levels.',
     bullets: [
       'MCX Bullion coverage: Gold, Gold Mini, Silver & Silver Micro setups aligned with COMEX & USD/INR cues.',
       'Energy & Base Metals research: Crude Oil, Natural Gas, Copper, Zinc & Aluminium with EIA inventory briefs.',
@@ -124,90 +129,82 @@ export const siteConfig = {
 
   packages: [
     {
+      id: 'all-mcx',
+      name: 'All MCX',
+      segment: 'Multi-Commodity',
+      frequency: '20–25 calls/month',
+      subtitle: 'Complete all-in-one MCX research spanning Bullion, Energy & Base Metals under one desk.',
+      featured: true,
+      pricing: [
+        { duration: '1 Month', price: '₹19,999/-' },
+        { duration: '3 Months', price: '₹50,000/-' },
+        { duration: '1 Year', price: '₹99,999/-' },
+      ],
+      deliverables: [
+        'Covers Bullion (Gold & Silver), Energy & Base Metals contracts',
+        '20–25 cross-commodity MCX research alerts per month',
+        'Morning & US-session technical level briefs with live follow-up',
+        'Priority support desk during MCX market hours',
+      ],
+      idealFor: 'Full-time multi-commodity MCX market participants',
+    },
+    {
       id: 'mcx-gold-silver',
-      name: 'MCX Gold & Silver Pack',
+      name: 'MCX Gold & Silver',
       segment: 'Bullion',
       frequency: '18–22 calls/month',
-      subtitle: 'Dedicated intraday & short-term bullion setups with full entry-to-exit follow-up.',
+      subtitle: 'Dedicated intraday & positional bullion setups with full entry-to-exit follow-up.',
       featured: true,
+      pricing: [
+        { duration: '1 Month', price: '₹15,000/-' },
+        { duration: '3 Months', price: '₹40,000/-' },
+        { duration: '1 Year', price: '₹80,000/-' },
+      ],
       deliverables: [
         '18–22 researched MCX Gold & Silver calls per month',
         'Entry-to-exit live follow-up and trailing SL alerts',
         'Pre-market COMEX & USD/INR bullion outlook note',
         'Key US Fed, CPI & payroll event impact briefs',
       ],
-      idealFor: 'Active MCX Gold, GoldM & Silver traders',
+      idealFor: 'Active MCX Gold, Gold Mini & Silver traders',
     },
     {
-      id: 'crude-oil-natural-gas',
-      name: 'Crude Oil & Natural Gas Pack',
+      id: 'mcx-base-metal',
+      name: 'MCX Base Metal',
+      segment: 'Base Metals',
+      frequency: '12–15 calls/month',
+      subtitle: 'Focused technical and industrial-demand research for Copper, Zinc & Aluminium.',
+      pricing: [
+        { duration: '1 Month', price: '₹11,999/-' },
+        { duration: '3 Months', price: '₹29,999/-' },
+        { duration: '1 Year', price: '₹50,000/-' },
+      ],
+      deliverables: [
+        '12–15 setups across Zinc, Aluminium & Copper',
+        'Global metal inventory & industrial demand tracking',
+        'Clear entry zone, target & mandatory stop-loss',
+        'Timely profit-booking & exit revision messages',
+      ],
+      idealFor: 'Traders focused on Copper, Zinc & Aluminium contracts',
+    },
+    {
+      id: 'mcx-energy-oil',
+      name: 'MCX Energy / Oil',
       segment: 'Energy',
       frequency: '12–15 calls/month',
-      subtitle: 'Focused energy setups integrating weekly inventory data and price-action structure.',
+      subtitle: 'Structured Crude Oil & Natural Gas setups integrating weekly inventory data and price action.',
+      pricing: [
+        { duration: '1 Month', price: '₹12,999/-' },
+        { duration: '3 Months', price: '₹32,000/-' },
+        { duration: '1 Year', price: '₹45,000/-' },
+      ],
       deliverables: [
         '12–15 MCX Crude Oil & Natural Gas calls per month',
         'Weekly EIA & API inventory event positioning notes',
         'Structured technical breakout & pullback zones',
         'Defined risk-to-reward ratio on every setup',
       ],
-      idealFor: 'Evening-session energy traders',
-    },
-    {
-      id: 'mcx-base-metals',
-      name: 'MCX Base Metals Pack',
-      segment: 'Base Metals',
-      frequency: '12–15 calls/month',
-      subtitle: 'Technical and LME-warehouse driven research for Zinc, Aluminium & Copper.',
-      deliverables: [
-        '12–15 setups across Zinc, Aluminium & Copper',
-        'LME inventory & China industrial demand tracking',
-        'Clear entry zone, target & mandatory stop-loss',
-        'Timely profit-booking & exit revision messages',
-      ],
-      idealFor: 'Traders diversifying beyond bullion & crude',
-    },
-    {
-      id: 'mcx-commodity-combo',
-      name: 'MCX Commodity Combo Pack',
-      segment: 'Multi-Commodity',
-      frequency: '20–25 calls/month',
-      subtitle: 'All-in-one coverage spanning Bullion, Energy & Base Metals under one desk.',
-      featured: true,
-      deliverables: [
-        '20–25 cross-commodity MCX calls per month',
-        'Covers Bullion, Energy & Base Metals contracts',
-        'Morning & US-session technical level dashboards',
-        'Priority support desk during MCX market hours',
-      ],
-      idealFor: 'Full-time multi-commodity market participants',
-    },
-    {
-      id: 'hni-gold-positional',
-      name: 'HNI Gold Positional Pack',
-      segment: 'HNI Positional',
-      frequency: '10–12 calls/month',
-      subtitle: 'High-conviction multi-day Gold setups built for larger position sizing and lower noise.',
-      deliverables: [
-        '10–12 high-conviction positional Gold setups/month',
-        'Macro yield, DXY & central bank flow rationale',
-        'Staggered target booking with disciplined stop-loss',
-        'Direct analyst-desk follow-up on open positions',
-      ],
-      idealFor: 'HNI & swing traders seeking selective Gold setups',
-    },
-    {
-      id: 'hni-silver-positional',
-      name: 'HNI Silver Positional Pack',
-      segment: 'HNI Positional',
-      frequency: '10–12 calls/month',
-      subtitle: 'Selective high-conviction Silver positional trades tailored to volatility control.',
-      deliverables: [
-        '10–12 high-conviction positional Silver calls/month',
-        'Gold-Silver ratio & industrial demand context',
-        'Volatility-adjusted stop-loss & position sizing guide',
-        'End-of-day carry-forward review before MCX close',
-      ],
-      idealFor: 'HNI & positional Silver market participants',
+      idealFor: 'Intraday & evening-session Crude Oil and Natural Gas traders',
     },
   ] as ServicePackage[],
 
@@ -249,7 +246,7 @@ export const siteConfig = {
       target: '₹289.00',
       stopLoss: '₹282.40',
       status: 'SL Hit',
-      rationale: 'LME opening momentum faded after Dollar Index spiked; strict SL honored without averaging.',
+      rationale: 'Opening momentum faded after Dollar Index spiked; strict SL honored without averaging.',
     },
   ] as SampleCall[],
 
@@ -262,7 +259,7 @@ export const siteConfig = {
         step: '01',
         title: 'Global Macro & Inventory Screening',
         detail:
-          'We track COMEX bullion flows, LME warehouse inventories, OPEC+ updates, EIA/API releases, and USD/INR sensitivity before every session.',
+          'We track COMEX bullion flows, global metal inventory trends, OPEC+ updates, EIA/API releases, and USD/INR sensitivity before every session.',
       },
       {
         step: '02',
