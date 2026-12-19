@@ -2,7 +2,6 @@ import { HeroSection } from '@/components/HeroSection';
 import { PackagesSection } from '@/components/PackagesSection';
 import { SampleCallsSection } from '@/components/SampleCallsSection';
 import { AboutSection } from '@/components/AboutSection';
-import { TestimonialsSection } from '@/components/TestimonialsSection';
 
 export default function HomePage() {
   return (
@@ -11,7 +10,6 @@ export default function HomePage() {
       <PackagesSection />
       <SampleCallsSection />
       <AboutSection />
-      <TestimonialsSection />
     </>
   );
 }

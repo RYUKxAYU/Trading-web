@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { ExternalLink } from 'lucide-react';
 import { LegalPageShell } from '@/components/LegalPageShell';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -146,31 +145,6 @@ export default function InvestorCharterPage() {
           </a>{' '}
           (Compliance Officer: {siteConfig.regulatory.complianceOfficer}).
         </p>
-        <p className="mt-3">
-          If your grievance is not resolved satisfactorily within 21 calendar days, you may
-          lodge a complaint on SEBI&apos;s official SCORES portal or initiate online dispute
-          resolution via SMART ODR:
-        </p>
-        <div className="mt-3 flex flex-wrap gap-3">
-          <a
-            href={siteConfig.regulatory.sebiScoresUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
-          >
-            <span>SEBI SCORES Portal</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <a
-            href={siteConfig.regulatory.smartOdrUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-100"
-          >
-            <span>SMART ODR Portal</span>
-            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-        </div>
       </section>
     </LegalPageShell>
   );

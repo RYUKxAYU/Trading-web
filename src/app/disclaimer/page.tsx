@@ -58,12 +58,6 @@ export default function DisclaimerPage() {
                 {siteConfig.regulatory.validity}
               </dd>
             </div>
-            <div className="grid grid-cols-1 gap-1 bg-slate-50/70 px-4 py-3 sm:grid-cols-3">
-              <dt className="font-semibold text-slate-700">Registered Office</dt>
-              <dd className="text-slate-900 sm:col-span-2">
-                {siteConfig.regulatory.address}
-              </dd>
-            </div>
           </dl>
         </div>
       </section>

@@ -96,7 +96,6 @@ export const siteConfig = {
     { label: 'Packages', href: '/#packages' },
     { label: 'Sample Calls', href: '/#sample-calls' },
     { label: 'Methodology', href: '/#about' },
-    { label: 'Testimonials', href: '/#testimonials' },
     { label: 'Compliance', href: '/#compliance' },
   ],
 

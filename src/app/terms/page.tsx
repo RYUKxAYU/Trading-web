@@ -73,8 +73,7 @@ export default function TermsPage() {
           {siteConfig.regulatory.registeredName} nor its analysts shall be held liable for
           direct, indirect, incidental, or consequential trading losses arising from reliance
           on research publications, telecommunications delays, or exchange outages. These
-          terms are governed by the laws of India, with jurisdiction subject to courts at
-          Gurugram, Haryana (placeholder jurisdiction).
+          terms are governed by the laws of India.
         </p>
       </section>
     </LegalPageShell>
