@@ -77,8 +77,8 @@ export const siteConfig = {
     whatsappNumber: '917668453658',
     whatsappPrefill:
       'Hello ApexBullion Research team, I would like to enquire about your MCX Commodity Research Packages.',
-    email: 'MCXCALLTIP@gmail.com',
-    complianceEmail: 'MCXCALLTIP@gmail.com',
+    email: 'mcxcalltip@gmail.com',
+    complianceEmail: 'mcxcalltip@gmail.com',
     hours: 'Mon–Fri: 9:00 AM – 11:30 PM IST (MCX Market Hours)',
     shortHours: 'Mon–Fri: 9:00 AM – 11:30 PM IST',
   },

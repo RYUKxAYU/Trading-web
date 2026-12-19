@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ExternalLink } from 'lucide-react';
 import { LegalPageShell } from '@/components/LegalPageShell';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -92,7 +93,15 @@ export default function TermsPage() {
         <div className="mt-3 space-y-4">
           <div>
             <h3 className="font-display text-sm font-bold text-slate-900">
-              Links to External Websites / Portals
+              <a
+                href="https://www.sebi.gov.in/website-policy.html#terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-700 underline decoration-amber-400/70 underline-offset-4 transition-colors hover:text-amber-800"
+              >
+                <span>Portals</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </h3>
             <p className="mt-1.5">
               At some places on this Website, you may find links to other websites/portals.
@@ -107,7 +116,15 @@ export default function TermsPage() {
           </div>
           <div>
             <h3 className="font-display text-sm font-bold text-slate-900">
-              Links to This Website by Other Websites
+              <a
+                href="https://www.sebi.gov.in/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-amber-700 underline decoration-amber-400/70 underline-offset-4 transition-colors hover:text-amber-800"
+              >
+                <span>Other Website</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </h3>
             <p className="mt-1.5">
               We do not object to you linking directly to the public information hosted on
