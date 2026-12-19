@@ -41,12 +41,6 @@ export default function DisclaimerPage() {
               </dd>
             </div>
             <div className="grid grid-cols-1 gap-1 px-4 py-3 sm:grid-cols-3">
-              <dt className="font-semibold text-slate-700">SEBI Registration Number</dt>
-              <dd className="font-medium tabular-nums text-slate-900 sm:col-span-2">
-                {siteConfig.regulatory.sebiRegNo}
-              </dd>
-            </div>
-            <div className="grid grid-cols-1 gap-1 bg-slate-50/70 px-4 py-3 sm:grid-cols-3">
               <dt className="font-semibold text-slate-700">BSE Enlistment Number</dt>
               <dd className="tabular-nums text-slate-900 sm:col-span-2">
                 {siteConfig.regulatory.bseEnlistment}

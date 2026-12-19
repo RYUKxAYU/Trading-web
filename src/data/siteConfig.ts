@@ -124,7 +124,6 @@ export const siteConfig = {
       'Every research alert specifies entry zone, target levels, and strict stop-loss with live follow-up updates.',
     ],
     trustBadges: [
-      { label: 'SEBI Registration', value: 'INH000000000' },
       { label: 'MCX Session Coverage', value: '9:00 AM – 11:30 PM' },
       { label: 'Risk Framework', value: 'Fixed SL per Call' },
     ],

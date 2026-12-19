@@ -137,7 +137,7 @@ export function HeroSection() {
             </div>
 
             {/* Institutional Trust Badges */}
-            <div className="mt-10 grid gap-3 border-t border-slate-800 pt-7 sm:grid-cols-3">
+            <div className="mt-10 grid gap-3 border-t border-slate-800 pt-7 sm:grid-cols-2">
               {siteConfig.hero.trustBadges.map((badge) => (
                 <div
                   key={badge.label}

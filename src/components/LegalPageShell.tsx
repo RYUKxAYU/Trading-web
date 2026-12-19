@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, FileText } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
 interface LegalPageShellProps {
@@ -39,10 +39,6 @@ export function LegalPageShell({
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
-            <span className="inline-flex items-center gap-1.5 text-amber-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {siteConfig.regulatory.sebiRegNo}
-            </span>
             <span>Entity: {siteConfig.regulatory.registeredName}</span>
             <span>Last Updated: {lastUpdated}</span>
           </div>

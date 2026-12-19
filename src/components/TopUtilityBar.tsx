@@ -1,4 +1,4 @@
-import { Clock, Mail, Phone, ShieldCheck } from 'lucide-react';
+import { Clock, Mail, Phone } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
 export function TopUtilityBar() {
@@ -27,11 +27,6 @@ export function TopUtilityBar() {
             <Mail className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
             <span>{siteConfig.contact.email}</span>
           </a>
-        </div>
-
-        <div className="inline-flex items-center gap-1.5 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-amber-300">
-          <ShieldCheck className="h-3.5 w-3.5 text-amber-400" aria-hidden="true" />
-          <span>{siteConfig.regulatory.sebiBadgeShort}</span>
         </div>
       </div>
     </div>
