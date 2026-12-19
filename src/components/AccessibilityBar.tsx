@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Accessibility, Contrast, RotateCcw, Type, X } from 'lucide-react';
 
-const STORAGE_KEY = 'apexbullion_a11y_prefs';
+const STORAGE_KEY = 'mcxtts_a11y_prefs';
 
 interface A11yPrefs {
   largeText: boolean;

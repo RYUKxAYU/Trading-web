@@ -1,4 +1,4 @@
-# ApexBullion Research — MCX Commodity Advisory Static Website
+# MCX Trading Tips and Solutions — MCX Commodity Advisory Static Website
 
 Production-ready static website built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, and **`lucide-react`**, configured for pure static HTML export (`output: 'export'`).
 

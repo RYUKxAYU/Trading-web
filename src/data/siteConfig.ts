@@ -57,12 +57,12 @@ export interface GrievanceRow {
 
 export const siteConfig = {
   brand: {
-    name: 'ApexBullion Research',
-    shortName: 'ApexBullion',
+    name: 'MCX Trading Tips and Solutions',
+    shortName: 'MCX Trading Tips',
     tagline: 'Data-Driven MCX & Commodity Insights',
     description:
       'Independent technical and macroeconomic research advisory focused on Indian MCX Bullion, Energy, and Base Metals contracts with disciplined risk parameters.',
-    domain: 'apexbullion-demo.in',
+    domain: 'mcxtradingtips.in',
     copyrightYear: 2026,
   },
 
@@ -76,7 +76,7 @@ export const siteConfig = {
     whatsappDisplay: '+91 76684 53658',
     whatsappNumber: '917668453658',
     whatsappPrefill:
-      'Hello ApexBullion Research team, I would like to enquire about your MCX Commodity Research Packages.',
+      'Hello MCX Trading Tips and Solutions team, I would like to enquire about your MCX Commodity Research Packages.',
     email: 'mcxcalltip@gmail.com',
     complianceEmail: 'mcxcalltip@gmail.com',
     hours: 'Mon–Fri: 9:00 AM – 11:30 PM IST (MCX Market Hours)',
@@ -84,7 +84,7 @@ export const siteConfig = {
   },
 
   regulatory: {
-    registeredName: 'ApexBullion Research Advisory',
+    registeredName: 'MCX Trading Tips and Solutions',
     sebiRegNo: 'INH000000000',
     sebiBadgeShort: 'SEBI Reg: INH000000000',
     bseEnlistment: '0000',
@@ -306,7 +306,7 @@ export const siteConfig = {
       role: 'Independent MCX Bullion Trader',
       packageUsed: 'MCX Gold & Silver Pack',
       quote:
-        'What sets ApexBullion apart is the clarity before US economic data. Every Gold Mini alert comes with a sensible entry zone and stop-loss, so I never have to chase candles.',
+        'What sets MCX Trading Tips and Solutions apart is the clarity before US economic data. Every Gold Mini alert comes with a sensible entry zone and stop-loss, so I never have to chase candles.',
       rating: 5,
     },
     {

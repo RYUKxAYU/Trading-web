@@ -47,7 +47,7 @@ export function validateEmail(input?: string): string | null {
 
 function generateReferenceId(): string {
   const randomPart = Math.floor(100000 + Math.random() * 900000);
-  return `ABR-${randomPart}`;
+  return `MTT-${randomPart}`;
 }
 
 export function buildLeadWhatsAppUrl(

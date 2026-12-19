@@ -23,11 +23,11 @@ export function Navbar() {
           href="/"
           className="group flex items-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 rounded-lg"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#0f172a] text-amber-400 shadow-sm transition-colors group-hover:bg-[#1e293b]">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0f172a] text-amber-400 shadow-sm transition-colors group-hover:bg-[#1e293b]">
             <BarChart3 className="h-5 w-5" aria-hidden="true" />
           </span>
           <div className="flex flex-col">
-            <span className="font-display text-base font-bold leading-tight text-slate-900 sm:text-lg">
+            <span className="font-display text-sm font-bold leading-tight text-slate-900 sm:text-base lg:text-lg">
               {siteConfig.brand.name}
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block">

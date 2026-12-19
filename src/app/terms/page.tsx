@@ -21,10 +21,10 @@ export default function TermsPage() {
           1. Terms of Use
         </h2>
         <p className="mt-2">
-          This Website is designed, developed, and hosted by {siteConfig.brand.name} (
-          {siteConfig.regulatory.registeredName}). Though all efforts have been made to
-          ensure the accuracy and currency of the content on this Website, the same should
-          not be construed as a statement of law or used for any legal purposes.
+          This Website is designed, developed, and hosted by {siteConfig.brand.name}.
+          Though all efforts have been made to ensure the accuracy and currency of the
+          content on this Website, the same should not be construed as a statement of law or
+          used for any legal purposes.
         </p>
         <p className="mt-3">
           {siteConfig.brand.name} accepts no responsibility in relation to the accuracy,
@@ -34,11 +34,10 @@ export default function TermsPage() {
           information provided on this Website.
         </p>
         <p className="mt-3">
-          In no event will {siteConfig.brand.name} or {siteConfig.regulatory.registeredName}{' '}
-          be liable for any expense, loss, or damage including, without limitation, indirect
-          or consequential loss or damage, or any expense, loss, or damage whatsoever
-          arising from use, or loss of use, of data, arising out of or in connection with
-          the use of this Website.
+          In no event will {siteConfig.brand.name} be liable for any expense, loss, or
+          damage including, without limitation, indirect or consequential loss or damage, or
+          any expense, loss, or damage whatsoever arising from use, or loss of use, of data,
+          arising out of or in connection with the use of this Website.
         </p>
       </section>
 

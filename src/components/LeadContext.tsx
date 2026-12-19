@@ -4,7 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { CheckCircle2, X } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
-const SESSION_STORAGE_KEY = 'apexbullion_lead_modal_shown';
+const SESSION_STORAGE_KEY = 'mcxtts_lead_modal_shown';
 
 interface ToastState {
   message: string;
