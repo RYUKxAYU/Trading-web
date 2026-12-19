@@ -12,7 +12,7 @@ export default function InvestorCharterPage() {
     <LegalPageShell
       title="Investor Charter & Grievance Redressal"
       subtitle="Transparency charter outlining research standards, investor rights, escalation matrix, and the monthly complaint status disclosure table."
-      lastUpdated="Demo Placeholder — Update Monthly"
+      lastUpdated="December 2026"
       activePath="/investor-charter/"
     >
       <section>
@@ -81,7 +81,7 @@ export default function InvestorCharterPage() {
       <section>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-lg font-bold text-slate-900">
-            4. Monthly Grievance Redressal / Complaint Board (Placeholder)
+            4. Monthly Grievance Redressal / Complaint Board
           </h2>
           <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
             {siteConfig.grievanceBoard.reportingMonth}

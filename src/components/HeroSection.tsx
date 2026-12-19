@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Loader2,
   Lock,
+  MessageCircle,
   PhoneCall,
   ShieldCheck,
 } from 'lucide-react';
@@ -72,7 +73,8 @@ export function HeroSection() {
     setFullName('');
     setEmail('');
     setPhone('');
-    showToast(response.message, response.mode);
+    showToast(response.message);
+    window.open(response.whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -160,7 +162,7 @@ export function HeroSection() {
                   Enquire Today for Research Packages
                 </h2>
                 <p className="mt-1 text-xs leading-relaxed text-slate-600">
-                  Receive package details, sample call formats, and MCX onboarding guidance from our desk.
+                  Receive package details, research methodology walkthroughs, and MCX onboarding guidance from our desk.
                 </p>
               </div>
 
@@ -173,19 +175,29 @@ export function HeroSection() {
                     Enquiry Received
                   </h3>
                   <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-700">
-                    Ref: {result.referenceId}
-                    {result.mode === 'demo' ? ' • Demo Mode' : ''}
+                    Reference: {result.referenceId}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">
                     {result.message}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => setResult(null)}
-                    className="mt-5 inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
-                  >
-                    Submit Another Enquiry
-                  </button>
+                  <div className="mt-5 flex flex-col gap-2.5">
+                    <a
+                      href={result.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Send on WhatsApp ({siteConfig.contact.whatsappDisplay})</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => setResult(null)}
+                      className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50"
+                    >
+                      Submit Another Enquiry
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-5 space-y-4" noValidate>

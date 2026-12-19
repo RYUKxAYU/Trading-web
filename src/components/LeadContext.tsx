@@ -8,7 +8,6 @@ const SESSION_STORAGE_KEY = 'apexbullion_lead_modal_shown';
 
 interface ToastState {
   message: string;
-  mode: 'live' | 'demo';
 }
 
 interface LeadContextValue {
@@ -17,7 +16,7 @@ interface LeadContextValue {
   modalHeadline: string;
   openLeadModal: (packageName?: string, headline?: string) => void;
   closeLeadModal: () => void;
-  showToast: (message: string, mode: 'live' | 'demo') => void;
+  showToast: (message: string) => void;
 }
 
 const LeadContext = createContext<LeadContextValue | undefined>(undefined);
@@ -62,8 +61,8 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
     markSessionShown();
   }, [markSessionShown]);
 
-  const showToast = useCallback((message: string, mode: 'live' | 'demo') => {
-    setToast({ message, mode });
+  const showToast = useCallback((message: string) => {
+    setToast({ message });
   }, []);
 
   useEffect(() => {
@@ -90,7 +89,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
       } catch {
         // Ignore
       }
-      setModalHeadline("Request a Free Demo MCX Research Call");
+      setModalHeadline("Request Today's MCX Research Call");
       setIsModalOpen(true);
     }, 8000);
 
@@ -119,14 +118,7 @@ export function LeadProvider({ children }: { children: React.ReactNode }) {
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             <div className="flex-1 text-sm">
-              <div className="flex items-center gap-2">
-                <p className="font-semibold text-slate-900">Enquiry Submitted</p>
-                {toast.mode === 'demo' && (
-                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-amber-800">
-                    Demo Mode
-                  </span>
-                )}
-              </div>
+              <p className="font-semibold text-slate-900">Enquiry Submitted</p>
               <p className="mt-1 leading-relaxed text-slate-600">{toast.message}</p>
             </div>
             <button

@@ -1,4 +1,4 @@
-import { siteConfig } from '@/data/siteConfig';
+import { getWhatsAppUrl, siteConfig } from '@/data/siteConfig';
 
 export interface LeadPayload {
   fullName: string;
@@ -10,9 +10,9 @@ export interface LeadPayload {
 
 export interface LeadSubmitResult {
   ok: boolean;
-  mode: 'live' | 'demo';
   message: string;
   referenceId: string;
+  whatsappUrl: string;
 }
 
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
@@ -50,26 +50,33 @@ function generateReferenceId(): string {
   return `ABR-${randomPart}`;
 }
 
+export function buildLeadWhatsAppUrl(
+  payload: LeadPayload,
+  normalizedPhone: string,
+  referenceId: string
+): string {
+  const lines = [
+    `Hello ${siteConfig.brand.name} Team,`,
+    `New MCX Research Enquiry (Ref: ${referenceId})`,
+    `Name: ${payload.fullName.trim()}`,
+    `Phone: +91 ${normalizedPhone}`,
+    ...(payload.email?.trim() ? [`Email: ${payload.email.trim()}`] : []),
+    `Package: ${payload.selectedPackage}`,
+  ];
+  return getWhatsAppUrl(lines.join('\n'));
+}
+
 /**
- * Reusable lead submission helper.
- * Uses NEXT_PUBLIC_WEB3FORMS_KEY when configured; gracefully falls back to a
- * realistic simulated demo confirmation when running without an API key.
+ * Live lead submission helper.
+ * Submits enquiries directly to Web3Forms and generates a pre-filled WhatsApp
+ * destination URL for +91 76684 53658.
  */
 export async function submitLead(payload: LeadPayload): Promise<LeadSubmitResult> {
   const normalizedPhone = normalizeIndianPhone(payload.phone);
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+  const accessKey =
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim() || siteConfig.forms.web3FormsKey;
   const referenceId = generateReferenceId();
-
-  if (!accessKey) {
-    // Realistic brief delay for demo mode confirmation feedback
-    await new Promise((resolve) => setTimeout(resolve, 650));
-    return {
-      ok: true,
-      mode: 'demo',
-      referenceId,
-      message: `Thank you, ${payload.fullName.trim()}! Your enquiry for ${payload.selectedPackage} has been recorded in Demo Mode (Ref: ${referenceId}). In production, our research desk calls back within 15 minutes during MCX market hours.`,
-    };
-  }
+  const whatsappUrl = buildLeadWhatsAppUrl(payload, normalizedPhone, referenceId);
 
   try {
     const response = await fetch('https://api.web3forms.com/submit', {
@@ -96,27 +103,27 @@ export async function submitLead(payload: LeadPayload): Promise<LeadSubmitResult
     if (!response.ok || !data.success) {
       return {
         ok: false,
-        mode: 'live',
         referenceId,
+        whatsappUrl,
         message:
           data.message ||
-          'We could not submit your enquiry right now. Please try again or reach us directly on WhatsApp.',
+          'We could not submit your enquiry right now. Please try again or message us directly on WhatsApp.',
       };
     }
 
     return {
       ok: true,
-      mode: 'live',
       referenceId,
-      message: `Thank you, ${payload.fullName.trim()}! Your enquiry for ${payload.selectedPackage} has been received (Ref: ${referenceId}). Our desk will connect with you shortly.`,
+      whatsappUrl,
+      message: `Thank you, ${payload.fullName.trim()}! Your enquiry for ${payload.selectedPackage} has been received (Ref: ${referenceId}). Our research desk will connect with you shortly.`,
     };
   } catch {
     return {
       ok: false,
-      mode: 'live',
       referenceId,
+      whatsappUrl,
       message:
-        'Network error while submitting your enquiry. Please check your connection or message us on WhatsApp.',
+        'Network error while submitting your enquiry. Please check your connection or message us directly on WhatsApp.',
     };
   }
 }

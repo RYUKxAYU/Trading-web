@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Loader2, Lock, PhoneCall, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, Loader2, Lock, MessageCircle, PhoneCall, ShieldCheck, X } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import { submitLead, validateIndianPhone, type LeadSubmitResult } from '@/lib/forms';
 import { useLeadModal } from '@/components/LeadContext';
@@ -70,7 +70,8 @@ export function LeadModal() {
     setResult(response);
     setFullName('');
     setPhone('');
-    showToast(response.message, response.mode);
+    showToast(response.message);
+    window.open(response.whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -103,7 +104,7 @@ export function LeadModal() {
             {modalHeadline}
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-slate-300">
-            Share your preferred MCX segment to receive a walkthrough of our research methodology and sample call format.
+            Share your preferred MCX segment to connect with our research desk via email and WhatsApp.
           </p>
         </div>
 
@@ -118,17 +119,27 @@ export function LeadModal() {
                 Request Confirmed
               </h3>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-amber-700">
-                Reference: {result.referenceId}{' '}
-                {result.mode === 'demo' ? '• Demo Mode' : ''}
+                Reference: {result.referenceId}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">{result.message}</p>
-              <button
-                type="button"
-                onClick={handleResetAndClose}
-                className="mt-6 w-full rounded-lg bg-[#0f172a] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e293b]"
-              >
-                Done
-              </button>
+              <div className="mt-6 flex flex-col gap-2.5">
+                <a
+                  href={result.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#15803d] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <span>Send on WhatsApp ({siteConfig.contact.whatsappDisplay})</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleResetAndClose}
+                  className="w-full rounded-lg bg-[#0f172a] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1e293b]"
+                >
+                  Done
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
@@ -217,7 +228,7 @@ export function LeadModal() {
                     <span>Submitting Enquiry...</span>
                   </>
                 ) : (
-                  <span>Request Demo Call &amp; Sample Brief</span>
+                  <span>Submit Enquiry &amp; Connect on WhatsApp</span>
                 )}
               </button>
 

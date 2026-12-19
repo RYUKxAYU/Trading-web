@@ -75,15 +75,6 @@ export function LegalPageShell({
         </nav>
 
         <div className="a11y-border rounded-2xl border border-slate-200 bg-white p-6 shadow-card sm:p-8 lg:p-10">
-          <div className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
-            <strong>Placeholder Notice:</strong> {siteConfig.regulatory.demoNotice} Replace
-            all entity, SEBI registration, and policy clauses in{' '}
-            <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
-              src/data/siteConfig.ts
-            </code>{' '}
-            and legal templates after review with your Compliance Officer.
-          </div>
-
           <div className="space-y-8 text-sm leading-relaxed text-slate-700">
             {children}
           </div>

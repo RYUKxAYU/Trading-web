@@ -66,13 +66,17 @@ export const siteConfig = {
     copyrightYear: 2026,
   },
 
+  forms: {
+    web3FormsKey: '905caaee-b311-4754-a53c-bf3016e190b0',
+  },
+
   contact: {
     phoneDisplay: '+91 76684 53658',
     phoneHref: 'tel:+917668453658',
     whatsappDisplay: '+91 76684 53658',
     whatsappNumber: '917668453658',
     whatsappPrefill:
-      'Hello ApexBullion Research team, I would like to enquire about your MCX Commodity Research Packages and request a sample research brief.',
+      'Hello ApexBullion Research team, I would like to enquire about your MCX Commodity Research Packages.',
     email: 'MCXCALLTIP@gmail.com',
     complianceEmail: 'MCXCALLTIP@gmail.com',
     hours: 'Mon–Fri: 9:00 AM – 11:30 PM IST (MCX Market Hours)',
@@ -80,22 +84,21 @@ export const siteConfig = {
   },
 
   regulatory: {
-    registeredName: 'ApexBullion Research Advisory (Demo)',
-    sebiRegNo: 'INH000000000 (Placeholder)',
-    sebiBadgeShort: 'SEBI Reg: INH000000000 (Demo)',
+    registeredName: 'ApexBullion Research Advisory',
+    sebiRegNo: 'INH000000000',
+    sebiBadgeShort: 'SEBI Reg: INH000000000',
     bseEnlistment: '0000',
-    registrationType: 'Research Analyst (Individual / Corporate Placeholder)',
+    registrationType: 'Research Analyst',
     validity: 'Perpetual',
     address: '402 Financial Tower, Sector 44, Gurugram, Haryana 122003',
-    principalOfficer: 'Raghavendra Kulkarni (Demo Placeholder)',
-    complianceOfficer: 'Meenakshi Sharma (Demo Placeholder)',
-    grievanceOfficer: 'Compliance & Investor Desk (Demo Placeholder)',
+    principalOfficer: 'Raghavendra Kulkarni',
+    complianceOfficer: 'Meenakshi Sharma',
+    grievanceOfficer: 'Compliance & Investor Desk',
     sebiScoresUrl: 'https://scores.sebi.gov.in/',
     smartOdrUrl: 'https://smartodr.in/',
     standardDisclaimer:
-      'Investment in securities and commodities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with BSE, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. All content on this demo website is for informational and illustrative purposes only.',
-    demoNotice:
-      'Demo Notice: All registration numbers, sample market calls, grievance figures, and contact details shown on this website are placeholder demonstration data.',
+      'Investment in securities and commodities market are subject to market risks. Read all the related documents carefully before investing. Registration granted by SEBI, enlistment with BSE, and certification from NISM in no way guarantee performance of the intermediary or provide any assurance of returns to investors. All content on this website is for informational and educational purposes only.',
+    demoNotice: '',
   },
 
   navigation: [
@@ -121,7 +124,7 @@ export const siteConfig = {
       'Every research alert specifies entry zone, target levels, and strict stop-loss with live follow-up updates.',
     ],
     trustBadges: [
-      { label: 'SEBI Reg Placeholder', value: 'INH000000000' },
+      { label: 'SEBI Registration', value: 'INH000000000' },
       { label: 'MCX Session Coverage', value: '9:00 AM – 11:30 PM' },
       { label: 'Risk Framework', value: 'Fixed SL per Call' },
     ],
@@ -330,7 +333,7 @@ export const siteConfig = {
   ] as Testimonial[],
 
   grievanceBoard: {
-    reportingMonth: 'Placeholder Month (Illustrative Demo Data)',
+    reportingMonth: 'Current Reporting Period',
     rows: [
       {
         source: 'Directly from Investors',

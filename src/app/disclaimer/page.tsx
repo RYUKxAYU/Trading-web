@@ -12,7 +12,7 @@ export default function DisclaimerPage() {
     <LegalPageShell
       title="Disclaimer & Research Disclosures"
       subtitle="Mandatory market risk disclosures, regulatory statements, and conflict-of-interest declarations for commodity and MCX market research services."
-      lastUpdated="Demo Placeholder — Update Before Launch"
+      lastUpdated="December 2026"
       activePath="/disclaimer/"
     >
       <section>
@@ -30,7 +30,7 @@ export default function DisclaimerPage() {
 
       <section>
         <h2 className="font-display text-lg font-bold text-slate-900">
-          2. Entity &amp; Registration Particulars (Placeholder)
+          2. Entity &amp; Registration Particulars
         </h2>
         <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
           <dl className="divide-y divide-slate-200 text-xs sm:text-sm">
@@ -68,16 +68,15 @@ export default function DisclaimerPage() {
         </h2>
         <p className="mt-2">
           {siteConfig.brand.name} does not offer profit-sharing plans, portfolio management,
-          Demat account handling, or guaranteed return commitments. Any illustrative calls,
-          historical notes, or sample setups displayed on this website are strictly educational
-          examples of research formatting and must not be construed as an assurance of future
-          profitability.
+          Demat account handling, or guaranteed return commitments. Any research examples or
+          historical notes displayed on this website are strictly educational and must not
+          be construed as an assurance of future profitability.
         </p>
       </section>
 
       <section>
         <h2 className="font-display text-lg font-bold text-slate-900">
-          4. Disclosures Under SEBI (Research Analysts) Regulations (Placeholder)
+          4. Disclosures Under SEBI (Research Analysts) Regulations
         </h2>
         <ul className="mt-2 list-disc space-y-2 pl-5">
           <li>
@@ -86,13 +85,13 @@ export default function DisclaimerPage() {
             commodity derivatives.
           </li>
           <li>
-            <strong>Disciplinary History:</strong> Placeholder — No material disciplinary
-            action or regulatory suspension has been taken by SEBI against the demo entity.
+            <strong>Disciplinary History:</strong> No material disciplinary action or
+            regulatory suspension has been taken by SEBI against the entity.
           </li>
           <li>
             <strong>Conflict of Interest:</strong> Neither the research entity nor its
             associates hold proprietary trading positions conflicting with published research
-            recommendations during restricted windows (placeholder disclosure).
+            recommendations during restricted windows.
           </li>
           <li>
             <strong>Third-Party Liability:</strong> Clients are solely responsible for order
